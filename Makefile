@@ -31,20 +31,28 @@ format :; forge fmt
 anvil :; anvil -m 'test test test test test test test test test test test junk' --steps-tracing --block-time 1
 
 deploy-anvil:
-	@forge script script/DeployLosslessBidding.s.sol:DeployLosslessBidding --rpc-url http://localhost:8545 --private-key $(DEFAULT_ANVIL_KEY) --broadcast
+	@forge script script/DeploySimpleDao.s.sol:DeploySimpleDao --rpc-url http://localhost:8545 --private-key $(DEFAULT_ANVIL_KEY) --broadcast
 
+deploy-sepolia-dao-token:
+	@forge script script/DeployDaoToken.s.sol:DeployDaoToken --rpc-url $(SEPOLIA_RPC_URL) --account $(ACCOUNT) --sender $(SENDER) --etherscan-api-key $(ETHERSCAN_API_KEY) --broadcast --verify
 
-deploy-sepolia:
-	@forge script script/DeployLosslessBidding.s.sol:DeployLosslessBidding --rpc-url $(SEPOLIA_RPC_URL) --account $(ACCOUNT) --sender $(SENDER) --etherscan-api-key $(ETHERSCAN_API_KEY) --broadcast --verify
+deploy-sepolia-simple-dao:
+	@forge script script/DeploySimpleDao.s.sol:DeploySimpleDao --rpc-url $(SEPOLIA_RPC_URL) --account $(ACCOUNT) --sender $(SENDER) --etherscan-api-key $(ETHERSCAN_API_KEY) --broadcast --verify
 
-deploy-zk:
-	@forge script script/DeployLosslessBidding.s.sol:DeployLosslessBidding --rpc-url http://127.0.0.1:8011 --private-key $(DEFAULT_ZKSYNC_LOCAL_KEY) --legacy --zksync
+deploy-zk-local:
+	@forge script script/DeploySimpleDao.s.sol:DeploySimpleDao --rpc-url http://127.0.0.1:8011 --private-key $(DEFAULT_ZKSYNC_LOCAL_KEY) --legacy --zksync
 
-deploy-zk-sepolia:
-	@forge script script/DeployLosslessBidding.s.sol:DeployLosslessBidding --rpc-url $(ZKSYNC_SEPOLIA_RPC_URL) --account $(ACCOUNT) --legacy --zksync
+deploy-zk-sepolia-dao-token:
+	@forge script script/DeployDaoToken.s.sol:DeployDaoToken --rpc-url $(ZKSYNC_SEPOLIA_RPC_URL) --account $(ACCOUNT) --legacy --zksync
 
-deploy-lisk-sepolia:
-	@forge script script/DeployLosslessBidding.s.sol:DeployLosslessBidding --rpc-url $(LISK_SEPOLIA_RPC_URL) --account $(ACCOUNT) --sender $(SENDER) --etherscan-api-key $(LISK_BLOCKSCOUT_SEPOLIA_API_KEY) --broadcast
+deploy-zk-sepolia-simple-dao:
+	@forge script script/DeploySimpleDao.s.sol:DeploySimpleDao --rpc-url $(ZKSYNC_SEPOLIA_RPC_URL) --account $(ACCOUNT) --legacy --zksync
+
+deploy-lisk-sepolia-simple-dao:
+	@forge script script/DeploySimpleDao.s.sol:DeploySimpleDao --rpc-url $(LISK_SEPOLIA_RPC_URL) --account $(ACCOUNT) --sender $(SENDER) --etherscan-api-key $(LISK_BLOCKSCOUT_SEPOLIA_API_KEY) --broadcast
+
+deploy-lisk-sepolia-dao-token:
+	@forge script script/DeployDaoToken.s.sol:DeployDaoToken --rpc-url $(LISK_SEPOLIA_RPC_URL) --account $(ACCOUNT) --sender $(SENDER) --etherscan-api-key $(LISK_BLOCKSCOUT_SEPOLIA_API_KEY) --broadcast
 
 verify:
 	@forge verify-contract --chain-id 11155111 --num-of-optimizations 200 --watch --constructor-args 0x00000000000000000000000000000000000000000000d3c21bcecceda1000000 --etherscan-api-key $(ETHERSCAN_API_KEY) --compiler-version v0.8.19+commit.7dd6d404 0x089dc24123e0a27d44282a1ccc2fd815989e3300 src/OurToken.sol:OurToken
